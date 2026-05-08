@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de tablas de multiplicar</title>
+</head>
+<body>
+    <table border="1">
+
+        <tr>
+           <th colspan="2"> <h1>Generador de tablas de multiplicar</h1> </th>
+        </tr>
+        <tbody>
+        <tr>
+ <td>   
+    <input type="number" id="numero" placeholder="Ingresa un número">
+</td>
+   <td> 
+    <button onclick="generarTabla()">Generar Tabla</button>
+</td>
+<tr>
+   <td colspan="2"> <div id="resultado" style="margin-top: 20px;"></div>
+   </td>
+    </tr>
+        </tr>
+        </tbody>
+        <tfoot></tfoot>
+    </table>
+    <script>
+        function generarTabla() {
+            
+            const n = document.getElementById("numero").value;
+            const contenedor = document.getElementById("resultado");
+            
+            
+            contenedor.innerHTML = "";
+
+            if (n === "") {
+                alert("Por favor, ingresa un número válido.");
+                return;
+            }
+
+            
+            let tabla = `<h3>Tabla del ${n}</h3><ul>`;
+            for (let i = 1; i <= 12; i++) {
+                let producto = n * i;
+                tabla += `<li>${n} x ${i} = ${producto}</li>`;
+            }
+            tabla += "</ul>";
+
+            
+            contenedor.innerHTML = tabla;
+        }
+    </script>
+    
+</body>
+</html>

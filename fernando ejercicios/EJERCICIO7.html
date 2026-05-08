@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primos por rangos</title>
+    <style>
+    input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+</style>
+</head>
+<body>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th colspan="2">N primeros números primos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <input type="number" id="txt-numero" placeholder="Ingrese N">
+                </td>
+                <td>
+                    <button id="btn-calcular">Generar</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-primos" readonly placeholder="Primos generados">
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-rango1" readonly placeholder="Primos entre 1 - 10">
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-rango2" readonly placeholder="Primos entre 15 - 25">
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+<script>
+const btn_generar = document.getElementById('btn-calcular');
+
+btn_generar.addEventListener('click', function () {
+    let n = parseInt(document.getElementById('txt-numero').value);
+
+    if (isNaN(n) || n <= 0) {
+        document.getElementById('txt-primos').value = "Ingrese un número válido";
+        return;
+    }
+
+    let resultado = primos_rangos(n);
+
+    document.getElementById('txt-primos').value =
+        "Primos: " + resultado.primos.join(', ');
+
+    document.getElementById('txt-rango1').value =
+        "[1-10]: " + resultado.rango1.join(', ') + " | Cantidad: " + resultado.rango1.length;
+
+    document.getElementById('txt-rango2').value =
+        "[15-25]: " + resultado.rango2.join(', ') + " | Cantidad: " + resultado.rango2.length;
+});
+
+function primos_rangos(n) {
+    let primos = [];
+    let num = 2;
+
+    while (primos.length < n) {
+        if (esPrimo(num)) {
+            primos.push(num);
+        }
+        num++;
+    }
+
+    let rango1 = [];
+    let rango2 = [];
+
+    for (let p of primos) {
+        if (p >= 1 && p <= 10) {
+            rango1.push(p);
+        }
+        if (p >= 15 && p <= 25) {
+            rango2.push(p);
+        }
+    }
+
+    return {
+        primos: primos,
+        rango1: rango1,
+        rango2: rango2
+    };
+}
+
+function esPrimo(num) {
+    if (num < 2) return false;
+
+    for (let i = 2; i < num; i++) {
+        if (num % i === 0) return false;
+    }
+    return true;
+}
+</script>
+
+
+</body>
+</html>

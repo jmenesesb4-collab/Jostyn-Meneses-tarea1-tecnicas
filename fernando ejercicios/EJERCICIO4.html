@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potencias</title>
+
+    <style>
+        input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th colspan="2">Calcular Potencia (A^B)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <input type="number" id="txt-base" placeholder="Ingrese base (A)">
+                </td>
+                <td>
+                    <input type="number" id="txt-exponente" placeholder="Ingrese exponente (B)">
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <button id="btn-calcular">Calcular</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-resultado" readonly placeholder="Resultado">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        const btn = document.getElementById('btn-calcular');
+
+        btn.addEventListener('click', function () {
+
+            let base = parseFloat(document.getElementById('txt-base').value);
+            let exp = parseInt(document.getElementById('txt-exponente').value);
+
+            if (isNaN(base) || isNaN(exp)) {
+                document.getElementById('txt-resultado').value = "Ingrese valores válidos";
+                return;
+            }
+
+            let resultado;
+
+            // Caso exponente 0
+            if (exp === 0) {
+                resultado = 1;
+            }
+            // Caso exponente positivo
+            else if (exp > 0) {
+                resultado = 1;
+                for (let i = 1; i <= exp; i++) {
+                    resultado *= base;
+                }
+            }
+            // Caso exponente negativo
+            else {
+                resultado = 1;
+                for (let i = 1; i <= Math.abs(exp); i++) {
+                    resultado *= base;
+                }
+                resultado = 1 / resultado;
+            }
+
+            document.getElementById('txt-resultado').value =
+                base + " ^ " + exp + " = " + resultado;
+
+        });
+    </script>
+
+</body>
+</html>

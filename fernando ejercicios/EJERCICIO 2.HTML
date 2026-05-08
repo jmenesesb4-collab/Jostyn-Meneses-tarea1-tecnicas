@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numeros Fibonacci</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th colspan="2"> 
+                <h1>Gnerador de Numeros Fibonacci</h1>
+            </th>
+        </tr>
+       <tbody>
+        <tr>
+         <td>
+            <input type="number" id="numero" placeholder="Ingresa un número">
+         </td>
+         <td>
+           <button onclick="generarsucesionfibonacci()"> generar sucesion fibonacci</button>
+         </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+            <div id="resultado" style="margin-top: 20px;"></div>
+            </td>
+        </tr>
+       </tbody>
+       <tfoot></tfoot>
+ </table>
+
+       <script>
+            function generarsucesionfibonacci() {
+            const n=document.getElementById('numero').value;
+            const contenedor=document.getElementById('resultado')
+
+            if(n<0){
+                contenedor.innerHTML = "Por favor, ingresa un número válido mayor a 0.";
+                return;
+            }
+
+            let fib=[] ;
+            let a=0 ;
+            let b=1 ;
+
+            for (let i = 1; i <= n; i++) {
+            fib.push(b); 
+            let temporal = a + b;
+            a = b;
+            b = temporal;
+            }
+           contenedor.innerHTML = "Sucesión Fibonacci (N=" + n + "): <br>" + fib.join(", ");
+        }
+
+       </script>
+</body>
+</html>

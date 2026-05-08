@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fibonacci y Primos</title>
+</head>
+<body>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th colspan="2">Fibonacci y Números Primos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <input type="number" id="txt-numero" placeholder="Ingrese N">
+                </td>
+                <td>
+                    <button id="btn-calcular">Generar</button>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-fibo" readonly placeholder="Serie Fibonacci">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-primos" readonly placeholder="Números primos">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-suma" readonly placeholder="Suma">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-promedio" readonly placeholder="Promedio">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+      
+const btn_generar = document.getElementById('btn-calcular');
+
+btn_generar.addEventListener('click', function () {
+    let n = parseInt(document.getElementById('txt-numero').value);
+
+    if (isNaN(n) || n <= 0) {
+        document.getElementById('txt-fibo').value = "Ingrese un número válido";
+        return;
+    }
+
+    let resultado = fibonacci_primos_detalle(n);
+
+    document.getElementById('txt-fibo').value = "Fibonacci: " + resultado.fib.join(', ');
+    document.getElementById('txt-primos').value = "Primos: " + resultado.primos.join(', ');
+    document.getElementById('txt-suma').value = "Suma: " + resultado.suma;
+    document.getElementById('txt-promedio').value = "Promedio: " + resultado.promedio.toFixed(2);
+});
+
+function fibonacci_primos_detalle(n) {
+    let fib = [];
+    let a = 1, b = 1;
+
+    fib.push(a);
+    if (n > 1) fib.push(b);
+
+    for (let i = 3; i <= n; i++) {
+        let c = a + b;
+        fib.push(c);
+        a = b;
+        b = c;
+    }
+
+    let primos = [];
+    let suma = 0;
+
+    for (let num of fib) {
+        if (esPrimo(num)) {
+            primos.push(num);
+            suma += num;
+        }
+    }
+
+    let promedio = primos.length > 0 ? (suma / primos.length) : 0;
+
+    return {
+        fib: fib,
+        primos: primos,
+        suma: suma,
+        promedio: promedio
+    };
+}
+
+function esPrimo(num) {
+    if (num < 2) return false;
+
+    for (let i = 2; i < num; i++) {
+        if (num % i === 0) return false;
+    }
+    return true;
+}
+    </script>
+
+</body>
+</html>

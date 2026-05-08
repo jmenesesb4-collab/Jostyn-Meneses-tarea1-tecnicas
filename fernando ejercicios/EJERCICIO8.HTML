@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sueldo vendedor</title>
+
+    <style>
+        input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th colspan="2">Cálculo de sueldo del vendedor</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-nombre" placeholder="Nombre del vendedor">
+                </td>
+            </tr>
+
+          <tr>
+    <td>Sueldo básico:</td>
+    <td><input type="number" id="txt-sueldo"></td>
+</tr>
+
+<tr>
+    <td>Venta 1:</td>
+    <td><input type="number" id="txt-v1"></td>
+</tr>
+
+<tr>
+    <td>Venta 2:</td>
+    <td><input type="number" id="txt-v2"></td>
+</tr>
+
+<tr>
+    <td>Venta 3:</td>
+    <td><input type="number" id="txt-v3"></td>
+</tr>
+
+            <tr>
+                <td colspan="2">
+                    <button id="btn-calcular">Calcular</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <input type="text" id="txt-respuesta" readonly placeholder="Resultado">
+                </td>
+            </tr>
+            <tr>
+    <td colspan="2">
+        <input type="text" id="txt-comision" readonly placeholder="Comisión">
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2">
+        <input type="text" id="txt-total" readonly placeholder="Sueldo total">
+    </td>
+</tr>
+
+        </tbody>
+    </table>
+
+    <script>
+        const btn = document.getElementById('btn-calcular');
+
+        btn.addEventListener('click', function () {
+
+            let nombre = document.getElementById('txt-nombre').value;
+            let sueldo = parseFloat(document.getElementById('txt-sueldo').value);
+            let v1 = parseFloat(document.getElementById('txt-v1').value);
+            let v2 = parseFloat(document.getElementById('txt-v2').value);
+            let v3 = parseFloat(document.getElementById('txt-v3').value);
+
+            if (nombre === "" || isNaN(sueldo) || isNaN(v1) || isNaN(v2) || isNaN(v3)) {
+                document.getElementById('txt-respuesta').value = "Complete todos los datos";
+                return;
+            }
+
+            let totalVentas = v1 + v2 + v3;
+            let comision = totalVentas * 0.10;
+            let sueldoTotal = sueldo + comision;
+
+            document.getElementById('txt-respuesta').value = "Vendedor: " + nombre;
+
+document.getElementById('txt-comision').value = 
+    "Comisión: $" + comision.toFixed(2);
+
+document.getElementById('txt-total').value = 
+    "Sueldo total: $" + sueldoTotal.toFixed(2);
+        });
+    </script>
+
+</body>
+</html>
